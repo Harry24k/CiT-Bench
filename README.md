@@ -18,7 +18,7 @@ Level 1 states the relevant attribute in absolute terms. Level 2 expresses the s
 
 Each task directory has `prompts.jsonl` (the exact model messages and sampling settings), `records.jsonl` (labels and scoring data), and `tags.jsonl` (analysis metadata). `AD/pairs.jsonl` identifies A/B query pairs. `IMP/scenes.jsonl` and `FC/scenes.jsonl` identify the two levels of each scene.
 
-The root contains `protocol.json`, `cit_eval.py` (parsing, retries, and metrics), `evaluate.py` (scoring saved responses), `run_vllm.py` (optional text-model runner), `verify.py`, `self_test.py`, and a checksum manifest. `generator/` contains the IMP and FC generation pipeline and supporting modules. A complete one-command AD regeneration script is not part of this release.
+The root contains `protocol.json`, `cit_eval.py` (parsing, retries, and metrics), `evaluate.py` (scoring saved responses), `run_vllm.py` (optional text-model runner), `verify.py`, `self_test.py`, and a checksum manifest. `generator/ad/` contains the AD generation pipeline, including the final normal-exclusion prompt transformation. `generator/impfc_t3/` contains the IMP and FC generation pipeline.
 
 **Use `prompts.jsonl` as model input.** Do not construct a prompt from `records.jsonl`: records contain the answers. In particular, the legacy `context` field in `AD/records.jsonl` does not contain the normal-exclusion wording used by the evaluated prompts. The released `AD/prompts.jsonl` is authoritative.
 
@@ -55,6 +55,21 @@ All tasks use temperature 1, top-p 1, no top-k cutoff, a 2,048-token output limi
 IMP and FC require 25 valid trajectories. The protocol draws 25 responses, then up to three rounds of five after invalid responses, for at most 40 draws. A query without 25 valid trajectories receives RCRPS 1. Coverage is the fraction of queries with 25 valid trajectories. RCRPS is the range-normalized fair CRPS with equal weights for steps inside and outside the region of interest. Exact parsing and retry rules are in `cit_eval.py` and `protocol.json`.
 
 ## Reproducibility notes
+
+To regenerate AD from the original seeds and check all four files against the release, run:
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 generator/ad/build.py \
+  --out generated/AD --check-against AD
+```
+
+The output directory must be new or empty. Generation produces all 100 scenes and 400 queries, including prompts, records, tags, and A/B pairs. It requires only Python and NumPy and does not read the released dataset during generation. The optional comparison runs after generation and checks byte identity. See [AD generation details](generator/ad/README.md) and the [reproduction report](generator/ad/validation.json).
+
+To regenerate IMP and FC:
+
+```bash
+python3 generator/impfc_t3/build.py --out generated/impfc
+```
 
 The data files in this repository are byte-identical to the AD v15.1 and IMP/FC t3 source data recorded in `MANIFEST.json`; the public README and manifest are release-specific. `reference_results.json` and draft paper figures from the older internal bundle are omitted because they do not represent the complete final evaluation. Model responses and weights are not included. The dataset and scorer can be used without GPU hardware.
 

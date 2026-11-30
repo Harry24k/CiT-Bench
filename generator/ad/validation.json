@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "scenes": 100,
+  "queries": 400,
+  "pairs": 200,
+  "queries_by_cell": {
+    "L1/magnitude": 100,
+    "L2/magnitude": 100,
+    "L1/temporal": 100,
+    "L2/temporal": 100
+  },
+  "sha256": {
+    "records.jsonl": "6a67de4ec27bf4af35287679b4f5ff5f57d584c48c86d6138a3b7d70fec57ad2",
+    "prompts.jsonl": "b9aabbd737d10bc4983b890935170056306825ec8dd7ea342ea61cafefa79890",
+    "tags.jsonl": "39ed0ce20f93d1f4eef0f1388f07e822076ee1c61a478fd236414e685b69836a",
+    "pairs.jsonl": "917542c50940ddae4ce0f7d5daad9e048b52c13fc51148627131952de16e9353"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "numpy": "2.3.5",
+    "system": "Linux",
+    "machine": "x86_64",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "standalone_generation": true,
+  "reference_read_only_after_generation": true,
+  "byte_identical_to_release": {
+    "records.jsonl": true,
+    "prompts.jsonl": true,
+    "tags.jsonl": true,
+    "pairs.jsonl": true
+  },
+  "nonempty_output_refused": true,
+  "source_sha256": {
+    "_generator/bases.py": "0f1653cfc68c338f5fc245f3f1e3571fe494446a89de4b34c11cd343ae09f12a",
+    "_generator/build_ad.py": "8a3425bce743416426d6fde823bb0abc01d9c29e606f317f707b5e9b4e3d69bc",
+    "_generator/build_ad_stat.py": "5d15b3720436545b130245c07a7adf7a4756b8478da1d508daf8d99dc398265d",
+    "_generator/build_imp.py": "d8d4969dde244c2829568f4dedbd21e7e7932a4f1ad73e59e7b189d3afda10ad",
+    "_generator/build_imp_stat.py": "2cea04a3f175fcb2934fe3b1e747f2cc7af2f713690660d4c6170e287815e899",
+    "_generator/build_imp_v1.py": "22e5b9261abfd8cd6e234f4d628d8e824b0202696b1b2c452005cc76bec686c6",
+    "_generator/events.py": "8701a1bb2e0e57c14f952f60dc78025dcd61b2ce8758d0ec19d35815137fbbda",
+    "_generator/spec.py": "7e8d76d95cfe6fc4198230ac251932feb2aa4081d04e281762aa588cc297cb14",
+    "_generator/synth_ad/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "_generator/synth_ad/config.py": "8410409c330901ebaccb32cf9592917933d3bea8f3087f2b963b1acb1006979e",
+    "_generator/synth_ad/families.py": "efd682d14df80cf961019d39688a67eac9933c7b26a4579857368e6b99a677e6",
+    "_generator/synth_ad/salience.py": "07d6de786554e2a5f805ef1888dffec1e1a1ab2f2c828c445f42562f73c41863",
+    "_generator/text.py": "c8a3a6966f723ef45b4a1bae2a156fdd1bf9bea4ae9dc50362d9193afd49983d",
+    "_generator/util.py": "9796a2c29977ee217b98f4685b6669ef6b8d045627ffddbe885c90a101586907",
+    "_generator/v2/build_imp_swaps.py": "64a870b9c9e7338d33df137f85b2f79cb9f3cfd2c15f281b86155aad065112ec",
+    "_generator/v2/build_v2.py": "550931cc61d1939b9d8c31f22ae91edc899c60e9bcbf4bb2734b8f6ee963ea57",
+    "ad_bounding.py": "526c51156196b8358282cd4b5a0124b15ca671ceaa5fb7ec37dfa6c9b1a210b6",
+    "ad_contexts.py": "d16ac3fec93a50bdddd7843255ca9abf758cb2426d2b047cdffc822a50fc5855",
+    "ad_units.py": "f938b426efbdab4c76be3f9bb064ce87e1acc62298e99fe2c7895f8fb1f067b7",
+    "common.py": "5c4b619c5d460f5ac9ca8e9f55d8baf4aca9779aeb4b1b1fab8dd191633a9991",
+    "generation.py": "bfa37cebe58ab282769b1769c79fc13bab4f06eea12891babb108bd109196bc5",
+    "global_draft/build_global_prompts.py": "b4ba37e3e9e2585795a191d09c8a40c4b94ea5e3512e14f843fad7414d621064",
+    "imp_conditions.py": "860be59ece32bcf45adcfdadc435dd401b0e7ac217f0daad1a4609744f8b455a",
+    "prompts.py": "59bbe12c3c1b7bc7dc0ae0d06a3d57936c45873834b434cdcc9a303f1d63b131"
+  }
+}

@@ -2,5 +2,6 @@ __pycache__/
 *.py[cod]
 .venv/
 runs/
+generated/
 *.log
 .DS_Store
