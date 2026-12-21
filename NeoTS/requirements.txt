@@ -1,0 +1,5 @@
+torch>=2.6
+transformers>=5.4
+datasets>=4.0
+safetensors
+numpy

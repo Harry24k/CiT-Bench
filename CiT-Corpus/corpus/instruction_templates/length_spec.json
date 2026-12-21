@@ -1,0 +1,36 @@
+{
+  "task": "_length_spec",
+  "version": "v2-en-only",
+  "status": "default recipe: R1_points_only",
+  "notes": [
+    "Ways to state a requested output length next to a series, read by",
+    "`corpus.templates.render_length_hint`.  The generators of this package do not call it.",
+    "All recipes speak in POINTS."
+  ],
+  "candidates": {
+    "R1_points_only": {
+      "description": "State the point count in the instruction only.",
+      "user_suffix": "",
+      "assistant_prefix": "",
+      "decode_rule": "stop_when_cumulative_points_ge_n_else_audio_end",
+      "risk": "early stop (undershoot)"
+    },
+    "R2_length_bucket_token": {
+      "description": "A special token naming a coarse length bucket, emitted before the TS block.",
+      "user_suffix": "<len_bucket_{bucket}>",
+      "assistant_prefix": "<len_bucket_{bucket}>",
+      "decode_rule": "stop_when_cumulative_points_ge_n",
+      "risk": "adds vocab; bucket granularity caps the achievable precision"
+    },
+    "R3_pointwise_countdown": {
+      "description": "A continuous remaining-points signal on the model side; nothing is added to the text.",
+      "user_suffix": "",
+      "assistant_prefix": "",
+      "decode_rule": "stop_when_cumulative_points_ge_n",
+      "extra_module": "countdown embedding (remaining_points / requested_points)",
+      "risk": "needs a model-side module"
+    }
+  },
+  "default": "R1_points_only",
+  "default_rationale": "Keeps the prompt natural and needs no extra vocabulary or module."
+}
