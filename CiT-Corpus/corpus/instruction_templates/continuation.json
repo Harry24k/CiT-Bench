@@ -1,0 +1,101 @@
+{
+  "task": "continuation",
+  "version": "v2-en-only",
+  "priority": 3,
+  "notes": [
+    "Template pool read through `corpus.templates` (`pool`, `pick_instruction`).  The generators",
+    "of this package do not draw from it; their wording lives in `corpus.compose_*`.",
+    "{pct} = requested continuation as a percentage of the full series; {n_points} = the same",
+    "quantity in points."
+  ],
+  "en": {
+    "by_pct": [
+      "Predict the next {pct}% of this signal.",
+      "Continue this series for another {pct}% of its length.",
+      "The final {pct}% of this signal is missing. Produce it.",
+      "Extend this signal by {pct}% and explain the pattern you are following.",
+      "Given the first {rem_pct}% of the series, generate the remaining {pct}%.",
+      "Complete the last {pct}% of this time series.",
+      "Only {rem_pct}% of this signal is shown. Fill in the rest.",
+      "Continue the series to full length; roughly {pct}% remains.",
+      "Reconstruct the trailing {pct}% of this waveform.",
+      "Take this partial signal and finish the last {pct}%.",
+      "Describe the pattern, then produce the final {pct}% of the series.",
+      "What does the remaining {pct}% of this signal look like?",
+      "You have seen {rem_pct}% of this recording. Produce the closing {pct}%.",
+      "Round out this series by generating its last {pct}%.",
+      "The tail {pct}% was cut off. Restore it.",
+      "State the pattern and then supply the final {pct}% of the waveform.",
+      "This series is {rem_pct}% complete. Finish it.",
+      "Write the concluding {pct}% of this signal.",
+      "Carry the observed structure through the remaining {pct}%.",
+      "Give the last {pct}% of this series, consistent with what came before.",
+      "Extend this recording to its full length; about {pct}% is outstanding.",
+      "Fill in the missing final {pct}% of this time series.",
+      "Report the pattern, then emit the trailing {pct}% of the series."
+    ],
+    "by_points": [
+      "Continue this signal for {n_points} more points and justify the shape you chose.",
+      "Produce the next {n_points} points of this waveform, explaining the pattern first.",
+      "This series is cut short. Add {n_points} points that follow its structure.",
+      "Identify the pattern and extend the series by {n_points} points.",
+      "Given the segment above, generate a consistent continuation of {n_points} points.",
+      "Extend this signal {n_points} steps, keeping its pattern intact.",
+      "Explain the shape of this series, then continue it for {n_points} points.",
+      "Write the next {n_points} points so that the pattern is preserved.",
+      "Continue the waveform below for {n_points} samples.",
+      "The signal continues for {n_points} more points. Show them.",
+      "Carry the observed structure forward by {n_points} points.",
+      "Complete this series with {n_points} additional points that match its behaviour.",
+      "Name the pattern, then produce {n_points} points that obey it.",
+      "Add {n_points} points to this segment without breaking its structure.",
+      "Describe what this signal is doing and continue it for {n_points} points.",
+      "Generate {n_points} further points consistent with the observed shape.",
+      "Keep this waveform going for {n_points} samples and say why it goes that way.",
+      "Reason about the structure, then output {n_points} continuation points.",
+      "Extend the segment above by {n_points} points that preserve its character.",
+      "Produce a {n_points}-point continuation and explain your choice.",
+      "The recording resumes for {n_points} points. Reconstruct them.",
+      "Given this fragment, write the {n_points} points that follow it.",
+      "Continue the series for {n_points} points, staying faithful to its pattern."
+    ]
+  },
+  "response": {
+    "opening_en": [
+      "The signal follows {art} {pattern} pattern{noise_desc}.",
+      "This series displays {art} {pattern} pattern{noise_desc}.",
+      "What we see here is {art} {pattern} shape{noise_desc}.",
+      "The observed segment is {art} {pattern} pattern{noise_desc}.",
+      "Structurally this is {art} {pattern} signal{noise_desc}.",
+      "The history shows {art} {pattern} behaviour{noise_desc}.",
+      "The visible portion is {art} {pattern} waveform{noise_desc}.",
+      "Reading the context, this is {art} {pattern} series{noise_desc}.",
+      "The segment above exhibits {art} {pattern} structure{noise_desc}.",
+      "This recording is best described as {art} {pattern} signal{noise_desc}."
+    ],
+    "transition_en": [
+      "Based on the {pattern} shape, the continuation should {desc}.",
+      "Following the {pattern} structure, the next segment will {desc}.",
+      "Given that {pattern} behaviour, what comes next should {desc}.",
+      "Because the series is {pattern}, the continuation will {desc}.",
+      "Extending the {pattern} trend, the following values {desc}.",
+      "If the {pattern} pattern holds, the next points {desc}.",
+      "Carrying the {pattern} structure forward, the continuation must {desc}.",
+      "Since the signal is {pattern}, the values that follow {desc}.",
+      "Projecting the {pattern} shape ahead, the next stretch will {desc}.",
+      "Under the {pattern} pattern, the remaining points {desc}."
+    ],
+    "closing_en": [
+      "Here is the continuation.",
+      "The continuation is shown below.",
+      "Below is the predicted continuation.",
+      "The extended segment follows.",
+      "Here are the continuing values.",
+      "This is how the series continues.",
+      "The remainder of the series is given below.",
+      "Here is the rest of the signal.",
+      "The continuing segment is shown here.",
+      "Below are the points that follow."
+    ]
+  }
+}

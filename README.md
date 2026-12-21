@@ -2,7 +2,7 @@
 
 CiT-Bench tests how time-series models use textual context. The benchmark contains **1,200 queries across 500 synthetic scenes**. Each scene appears under multiple descriptions, so the observations stay fixed as the context changes.
 
-[Dataset](#dataset) · [Quick start](#quick-start) · [Evaluation](#evaluation) · [Generation](#regenerate-the-benchmark) · [Licenses](LICENSE.md)
+[Dataset](#dataset) · [Quick start](#quick-start) · [Evaluation](#evaluation) · [Generation](#regenerate-the-benchmark) · [Training](#training) · [Licenses](LICENSE.md)
 
 ![Temporal and magnitude examples for anomaly detection, imputation and forecasting](assets/fig_benchmark_dataset.png)
 
@@ -107,6 +107,13 @@ python3 -m generator.impfc.make_review --data generated/data --out generated/rev
 ```
 
 We verified byte identity on Linux x86-64 with Python 3.11.9 and NumPy 2.3.5. Floating-point details may vary across platforms. The release excludes model weights and raw model responses.
+
+## Training
+
+| | Link | Folder |
+| --- | --- | --- |
+| CiT-Corpus, 3.6M training examples | [dongbeank/CiT-Corpus](https://huggingface.co/datasets/dongbeank/CiT-Corpus) | [CiT-Corpus/](CiT-Corpus/) (generator) |
+| NeoTS words for Qwen3.8-27B | [dongbeank/NeoTS-Qwen3.8-27B](https://huggingface.co/dongbeank/NeoTS-Qwen3.8-27B) | [NeoTS/](NeoTS/) (training and inference code) |
 
 ## Licenses
 

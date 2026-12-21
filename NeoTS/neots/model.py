@@ -119,7 +119,7 @@ class NeoTS(nn.Module):
         return {"loss": loss / n, "loss_sum": loss, "n_tokens": n}
 
     @torch.no_grad()
-    def generate(self, messages, series=(), *, k: int | None = None, mode: str = "block",
+    def generate(self, messages, series=(), *, k: int | None = None, mode: str = "block+text",
                  **gen_kwargs) -> str:
         """Answer a chat whose user turn marks each series with "<ts>"."""
         from .prompt import collate, render

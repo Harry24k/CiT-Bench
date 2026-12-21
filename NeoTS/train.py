@@ -29,7 +29,7 @@ CONFIGS = ("chronos", "waveform", "transcription")
 def parse():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--model", default="Qwen/Qwen3.8-27B", help="Hugging Face ID or local directory")
-    ap.add_argument("--corpus", default="dbkim413/CiT-Corpus", help="CiT-Corpus: Hugging Face ID or local directory")
+    ap.add_argument("--corpus", default="dongbeank/CiT-Corpus", help="CiT-Corpus: Hugging Face ID or local directory")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--batch-size", type=int, default=32, help="Examples per process and forward pass")
     ap.add_argument("--grad-accum", type=int, default=1)
@@ -49,6 +49,8 @@ def parse():
     ap.add_argument("--max-steps", type=int, default=0, help="Stop early (0 = full schedule)")
     ap.add_argument("--limit", type=int, default=0, help="Use only the first N examples of each subset")
     ap.add_argument("--no-grad-checkpointing", action="store_true")
+    ap.add_argument("--no-fsdp", action="store_true",
+                    help="Keep a full copy of the language model in every process")
     ap.add_argument("--resume", action="store_true", help="Continue from the last saved step in --out")
     return ap.parse_args()
 
@@ -111,13 +113,30 @@ def main():
     if ddp:
         dist.init_process_group("nccl" if cuda else "gloo")
     device = torch.device(f"cuda:{int(os.environ.get('LOCAL_RANK', 0))}" if cuda else "cpu")
+    if cuda:
+        torch.cuda.set_device(device)
     torch.manual_seed(a.seed)
     main_proc = rank == 0
 
     model = NeoTS.from_pretrained(a.model, dtype=torch.bfloat16 if cuda else torch.float32).to(device)
     if not a.no_grad_checkpointing:
-        model.backbone.gradient_checkpointing_enable()
+        model.backbone.gradient_checkpointing_enable(
+            gradient_checkpointing_kwargs={"use_reentrant": False})
         model.backbone.train()
+    if ddp and cuda and not a.no_fsdp:                  # shard the frozen language model
+        from torch.distributed.fsdp import MixedPrecisionPolicy, fully_shard
+        kw = {"mp_policy": MixedPrecisionPolicy(param_dtype=torch.bfloat16,
+                                                reduce_dtype=torch.float32,
+                                                cast_forward_inputs=False)}
+        for layer in model.backbone.base_model.layers:
+            fully_shard(layer, **kw)
+        emb, head = model.backbone.get_input_embeddings(), model.backbone.get_output_embeddings()
+        if emb.weight is head.weight:
+            fully_shard([emb, head], **kw, reshard_after_forward=False)
+        else:
+            fully_shard(emb, **kw)
+            fully_shard(head, **kw, reshard_after_forward=False)
+        fully_shard(model, **kw, ignored_params=set(model.words()))
     data, sizes = load_corpus(a.corpus, a.limit)
     order = epoch_order(sizes, a.transcription_first, a.epochs, a.seed)
     workers = max(1, a.workers)
@@ -181,6 +200,8 @@ def main():
             rec = {"step": step, "loss": round(float(loss_sum / n_tok), 5),
                    "norm_penalty": round(float(penalty.detach()), 5), "grad_norm": round(gn, 4),
                    "seconds": round(time.time() - t0, 1)}
+            if cuda:
+                rec["gpu_gb"] = round(torch.cuda.max_memory_allocated() / 2 ** 30, 1)
             log.write(json.dumps(rec) + "\n"); log.flush()
             print(json.dumps(rec), flush=True)
         if a.save_every and step % a.save_every == 0 and step < steps:

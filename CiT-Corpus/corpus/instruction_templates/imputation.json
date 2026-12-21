@@ -1,0 +1,73 @@
+{
+  "task": "imputation",
+  "version": "v1",
+  "priority": 1,
+  "notes": [
+    "Template pool read through `corpus.templates` (`pool`, `pick_instruction`).  The generators",
+    "of this package do not draw from it; their wording lives in `corpus.compose_*`.",
+    "{positions} is a pre-rendered comma list like '3, 7, 12' (1-based); {n_missing} is the hole",
+    "count.  Groups fill / after_fill state that gaps exist without locating them;",
+    "fill_positions / after_fill_positions enumerate them."
+  ],
+  "en": {
+    "fill": [
+      "Some points in this time series are missing. Fill in the gaps and output the complete series of {n_points} points.",
+      "This series of {n_points} points has missing values. Reconstruct the full series, filling every gap.",
+      "The following time series contains gaps. Produce the complete {n_points}-point series with all missing values filled in.",
+      "You are given a time series with missing entries. Output the entire series of {n_points} points, replacing each gap with your best estimate.",
+      "Several values in the series below are unobserved. Impute them and return the whole {n_points}-point series.",
+      "Fill in the missing points of this time series and output all {n_points} points in order.",
+      "Complete this partially observed series: estimate every missing value and output the full sequence of {n_points} points.",
+      "The series below has holes. Give the complete series of {n_points} points, from the first point to the last, with the holes filled.",
+      "Recover the missing observations in this time series and write out the complete {n_points}-point sequence.",
+      "Impute the gaps in the following series and respond with the entire series of {n_points} points."
+    ],
+    "fill_positions": [
+      "Points {positions} of this {n_points}-point series are missing. Fill them in and output the complete series.",
+      "In the series below, positions {positions} are unobserved. Reconstruct the full {n_points}-point series with those values filled in.",
+      "The values at positions {positions} are missing from this time series. Output all {n_points} points, including your estimates for the missing ones.",
+      "This {n_points}-point series is missing {n_missing} values, at positions {positions}. Produce the complete series.",
+      "Estimate the missing entries at positions {positions} and return the whole series of {n_points} points.",
+      "Positions {positions} in the following series contain no data. Fill each one and write out the complete {n_points}-point series.",
+      "Impute the values at positions {positions} of the series below, then output the entire {n_points}-point sequence in order."
+    ],
+    "after_fill": [
+      "The series above has missing points. Fill in the gaps and output the complete series of {n_points} points.",
+      "Some values in that series are unobserved. Reconstruct the full {n_points}-point series with every gap filled.",
+      "That time series contains holes. Produce the complete {n_points}-point series, filling in each missing value.",
+      "Estimate the missing values in the series above and return the whole sequence of {n_points} points.",
+      "Complete the series shown above: impute every missing point and output all {n_points} points in order.",
+      "Using the observed points above, fill in the missing ones and write out the complete {n_points}-point series."
+    ],
+    "after_fill_positions": [
+      "In the series above, positions {positions} are missing. Fill them in and output the complete {n_points}-point series.",
+      "The series above is missing values at positions {positions}. Reconstruct the entire series of {n_points} points.",
+      "Positions {positions} of the series above are unobserved. Impute them and return the full {n_points}-point sequence.",
+      "That series has {n_missing} missing entries, at positions {positions}. Output the complete series of {n_points} points."
+    ],
+    "fill_position_one": [
+      "The value at position {positions} of this {n_points}-point series is missing. Fill it in and output the complete series.",
+      "Point {positions} of the series below is unobserved. Reconstruct the full {n_points}-point series with that value filled in.",
+      "This {n_points}-point series is missing a single value, at position {positions}. Produce the complete series.",
+      "Estimate the missing entry at position {positions} and return the whole series of {n_points} points."
+    ],
+    "after_fill_position_one": [
+      "In the series above, position {positions} is missing. Fill it in and output the complete {n_points}-point series.",
+      "The series above is missing one value, at position {positions}. Reconstruct the entire series of {n_points} points.",
+      "Position {positions} of the series above is unobserved. Impute it and return the full {n_points}-point sequence."
+    ]
+  },
+  "response_prefix": {
+    "en": [
+      "Here is the completed series:",
+      "The fully imputed series is:",
+      "Filling in the missing values gives:",
+      "Here is the series with all gaps filled:",
+      "The complete series, with imputed values, is:"
+    ]
+  },
+  "layouts": {
+    "text_first": ["fill", "fill_positions"],
+    "ts_first": ["after_fill", "after_fill_positions"]
+  }
+}

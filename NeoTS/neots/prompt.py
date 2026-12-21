@@ -80,7 +80,7 @@ def user_text(user: str, series, k: int, mode: str, text_first: bool = False) ->
     return out
 
 
-def render(tok, messages, series, *, k: int | None = None, mode: str = "block",
+def render(tok, messages, series, *, k: int | None = None, mode: str = "block+text",
            text_first: bool = False, answer: bool = True) -> Rendered:
     """messages: [{role, content}] with an optional system turn, one user turn and, when
     `answer`, the assistant turn used as the training target.
