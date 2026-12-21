@@ -2,9 +2,13 @@
 
 CiT-Bench evaluates the use of textual context in time-series anomaly detection (AD), imputation (IMP), and forecasting (FC). This repository contains the benchmark queries, labels, evaluation protocol, and scoring code. The dataset contains **1,200 queries** in total.
 
+[Data](#dataset) · [Evaluation](#run-and-score) · [Generation](#regenerate-the-benchmark) · [Licenses](LICENSE.md)
+
 ![Six CiT-Bench examples: temporal and magnitude conditions for anomaly detection, imputation, and forecasting](assets/fig_benchmark_dataset.png)
 
-*Examples from the released AD v15.1 and IMP/FC t3 data. Blue marks the target interval or hidden ground truth; orange marks the deviation declared normal in AD or the event specified by context in IMP/FC. Ground-truth annotations and hidden values are shown only to explain the benchmark; they are not part of model inputs. [Download the vector PDF](assets/fig_benchmark_dataset.pdf).*
+*Blue marks the target interval or hidden ground truth. Orange marks the deviation declared normal in AD or the event specified by context in IMP and FC. The model receives no ground-truth annotations. [Download the vector PDF](assets/fig_benchmark_dataset.pdf).*
+
+## Dataset
 
 | Task | Scenes | Queries per scene | Queries | Level 1 magnitude | Level 1 temporal | Level 2 magnitude | Level 2 temporal |
 | --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
@@ -14,13 +18,15 @@ CiT-Bench evaluates the use of textual context in time-series anomaly detection 
 
 Level 1 states the relevant attribute in absolute terms. Level 2 expresses the same attribute relative to a reference inferred from observations. AD has two queries per scene and level: A and B share the observations, but the context declares opposite candidate deviations normal. IMP and FC have one query per scene and level; the two levels share observations and target values. The dataset has no null queries.
 
-## Contents
+| File | Use |
+| --- | --- |
+| `prompts.jsonl` | Model messages and sampling parameters |
+| `records.jsonl` | Ground truth and scoring metadata |
+| `tags.jsonl` | Attributes for analysis |
+| `AD/pairs.jsonl` | A/B pairs at each level |
+| `IMP/scenes.jsonl` and `FC/scenes.jsonl` | Level 1 and Level 2 queries for each scene |
 
-Each task directory has `prompts.jsonl` (the exact model messages and sampling settings), `records.jsonl` (labels and scoring data), and `tags.jsonl` (analysis metadata). `AD/pairs.jsonl` identifies A/B query pairs. `IMP/scenes.jsonl` and `FC/scenes.jsonl` identify the two levels of each scene.
-
-The root contains `protocol.json`, `cit_eval.py` (parsing, retries, and metrics), `evaluate.py` (scoring saved responses), `run_vllm.py` (optional text-model runner), `verify.py`, `self_test.py`, and a checksum manifest. `generator/ad/` contains the AD generation pipeline, including the final normal-exclusion prompt transformation. `generator/impfc_t3/` contains the IMP and FC generation pipeline.
-
-**Use `prompts.jsonl` as model input.** Do not construct a prompt from `records.jsonl`: records contain the answers. In particular, the legacy `context` field in `AD/records.jsonl` does not contain the normal-exclusion wording used by the evaluated prompts. The released `AD/prompts.jsonl` is authoritative.
+**Use only `prompts.jsonl` as model input.** The scoring records contain answers. In AD the record describes the target, while the prompt declares the other deviation normal.
 
 ## Install and verify
 
@@ -54,25 +60,28 @@ All tasks use temperature 1, top-p 1, no top-k cutoff, a 2,048-token output limi
 
 IMP and FC require 25 valid trajectories. The protocol draws 25 responses, then up to three rounds of five after invalid responses, for at most 40 draws. A query without 25 valid trajectories receives RCRPS 1. Coverage is the fraction of queries with 25 valid trajectories. RCRPS is the range-normalized fair CRPS with equal weights for steps inside and outside the region of interest. Exact parsing and retry rules are in `cit_eval.py` and `protocol.json`.
 
-## Reproducibility notes
+## Regenerate the benchmark
 
-To regenerate AD from the original seeds and check all four files against the release, run:
-
-```bash
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 generator/ad/build.py \
-  --out generated/AD --check-against AD
-```
-
-The output directory must be new or empty. Generation produces all 100 scenes and 400 queries, including prompts, records, tags, and A/B pairs. It requires only Python and NumPy and does not read the released dataset during generation. The optional comparison runs after generation and checks byte identity. See [AD generation details](generator/ad/README.md) and the [reproduction report](generator/ad/validation.json).
-
-To regenerate IMP and FC:
+From the repository root, run the following command to regenerate all three tasks and compare all 12 JSONL files byte for byte with the release.
 
 ```bash
-python3 generator/impfc_t3/build.py --out generated/impfc
+python3 -m generator --out generated/data --check-against .
 ```
 
-The data files in this repository are byte-identical to the AD v15.1 and IMP/FC t3 source data recorded in `MANIFEST.json`; the public README and manifest are release-specific. `reference_results.json` and draft paper figures from the older internal bundle are omitted because they do not represent the complete final evaluation. Model responses and weights are not included. The dataset and scorer can be used without GPU hardware.
+Select one task with `--task ad`, `--task imp` or `--task fc`. Each task writes to a new directory under the output root. Omit `--check-against` to generate without reference files. The single command replaces the earlier per-task build scripts.
+
+The [generator](generator/) shares [waveforms](generator/bases.py) and [prompt metadata](generator/release.py) across tasks. [AD](generator/ad/build.py) creates two deviations and [describes the other deviation as normal](generator/ad/prompts.py). [Imputation](generator/impfc/imputation.py) and [forecasting](generator/impfc/forecasting.py) use separate event layouts and share [quality checks](generator/impfc/build.py).
+
+The following optional commands check IMP and FC scene quality and plot representative examples.
+
+```bash
+python3 -m generator.impfc.validate --data generated/data --report generated/quality.json
+python3 -m pip install matplotlib
+python3 -m generator.impfc.make_review --data generated/data --out generated/review
+```
+
+Byte identity was tested on Linux x86-64 with Python 3.11.9 and NumPy 2.3.5. Floating-point details may vary across platforms. No GPU is needed to generate or score the benchmark. The release excludes model weights and raw model responses.
 
 ## License and attribution
 
-Copyright (c) 2026 Jaeseong Kim. The benchmark data are released under CC BY 4.0 and the evaluation and generation code under MIT; see [LICENSE.md](LICENSE.md) for the exact file scope and full license texts. The public release URL is <https://github.com/Harry24k/CiT-Bench>. Cite CiT-Bench and link to this repository when using the data. A paper citation will be added when the final bibliographic details are available.
+The code is available under [MIT](LICENSES/MIT.txt). The data, protocol, figures and documentation are available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [LICENSE.md](LICENSE.md) for both MIT notices and data attribution.

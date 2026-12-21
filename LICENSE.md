@@ -1,11 +1,19 @@
-# Licenses and attribution
+# CiT-Bench licenses
 
-Copyright (c) 2026 Jaeseong Kim.
+| Material | License |
+| --- | --- |
+| Python source files and `requirements.txt` | [MIT](LICENSES/MIT.txt) |
+| Benchmark files in `AD/`, `IMP/` and `FC/`, and `protocol.json` | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
+| Figures in `assets/`, documentation and release metadata | [CC BY 4.0](LICENSES/CC-BY-4.0.txt) |
 
-The [original CiT-Bench release](https://github.com/Jay-Kim26/CiT-Bench) retains its [MIT notice](LICENSE-CODE.txt). The [MIT notice](LICENSE) from the initial commit of this repository credits Hoki Kim.
+## Code notices
 
-- The benchmark data in `AD/`, `IMP/`, and `FC/`, together with `protocol.json`, are available under [Creative Commons Attribution 4.0 International](LICENSE-DATA.txt) (CC BY 4.0).
-- The Python source files, including `generator/`, and `requirements.txt` are available under the [MIT License](LICENSE-CODE.txt).
-- The benchmark figure in `assets/` and the remaining release documentation and metadata, including this README and the file manifest, are available under CC BY 4.0.
+The [original release](https://github.com/Jay-Kim26/CiT-Bench) carries the [MIT notice for Jaeseong Kim](LICENSES/MIT.txt).
+The [initial commit of this repository](https://github.com/Harry24k/CiT-Bench/commit/b88605ec779edcf05374e904ccaaf5128dd48eec) carries the [MIT notice for Hoki Kim](LICENSES/MIT-initial.txt).
+Both notices are preserved verbatim. Retain applicable copyright and permission notices when you distribute copies or substantial portions of the software.
 
-When you redistribute or adapt the benchmark data, provide attribution to **Jaeseong Kim**, cite **CiT-Bench**, link to <https://github.com/Harry24k/CiT-Bench>, identify **CC BY 4.0**, and indicate changes. See the full license text for the applicable terms. The code license requires its copyright and permission notice to be retained.
+## Data attribution
+
+Credit Jaeseong Kim, link to [CiT-Bench](https://github.com/Harry24k/CiT-Bench) and [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and indicate any changes. A suggested credit for the unmodified data follows.
+
+> CiT-Bench by Jaeseong Kim (2026). [Source](https://github.com/Harry24k/CiT-Bench) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
