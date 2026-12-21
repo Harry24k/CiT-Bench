@@ -110,4 +110,4 @@ We verified byte identity on Linux x86-64 with Python 3.11.9 and NumPy 2.3.5. Fl
 
 ## Licenses
 
-The code is available under [MIT](LICENSES/MIT.txt). The data, protocol, figures and documentation are available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [LICENSE.md](LICENSE.md) for both MIT notices and data attribution.
+The code is available under [MIT](LICENSES/MIT.txt). The data, protocol, figures and documentation are available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). [LICENSE.md](LICENSE.md) explains the scope of each copyright notice and how to credit the data.
